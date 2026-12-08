@@ -20,6 +20,10 @@ OUTPUT_DIR = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
 
 
 def main() -> None:
+    # Self-check the sealed gate before writing: 1-160 UTF-8 characters,
+    # not only whitespace, exactly one line, no trailing newline.
+    if not (1 <= len(LINE) <= 160) or not LINE.strip() or "\n" in LINE:
+        raise SystemExit("entry line fails the 1-160 character gate")
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     with open(os.path.join(OUTPUT_DIR, "entry.txt"), "w",
               encoding="utf-8", newline="") as f:
